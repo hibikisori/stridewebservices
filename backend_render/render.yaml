@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: stride-api
+    env: node
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: FRONTEND_ORIGIN
+        value: https://YOUR_NETLIFY_DOMAIN
+      - key: DB_PATH
+        value: /var/data/stride.sqlite
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
